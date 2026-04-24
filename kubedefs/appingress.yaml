@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: vpro-ingress
+  annotations:
+    # Enables regex path matching for NGINX Ingress Controller
+    nginx.ingress.kubernetes.io/use-regex: "true"
+
+spec:
+  # This tells Kubernetes to use the NGINX Ingress Controller
+  ingressClassName: nginx
+
+  rules:
+    - host: k8s.redweb-studio.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: vproapp-service
+                port:
+                  number: 8080
